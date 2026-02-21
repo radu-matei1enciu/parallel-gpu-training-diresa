@@ -11,6 +11,7 @@ from components.anemoi_dataset import AnemoiDataset
 class AnemoiDataModule(LightningDataModule):
     def __init__(
         self,
+        # TODO Remove cfg variable and use direct data to be more explicit
         dataset_cfg: Dict,
         batch_size: int,
         num_workers: int = 0

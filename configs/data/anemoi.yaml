@@ -1,0 +1,19 @@
+# TODO Modify the structure to better fit lightningdatamodule init structure
+
+train:
+  dataset: &ds1 /home/radu/lab/diresa-torch/era5_test.zarr
+  start: "1940-01-01"
+  end: "1940-01-15"
+  thinning: 4
+test:
+  dataset: *ds1
+  start: "1940-01-16"
+  end: "1958-06-20"
+  thinning: 4
+val:
+  dataset: *ds1
+  start: "1940-01-21"
+  end: "1940-02-01"
+  thinning: 4
+num_workers: 0
+batch_size: 128
