@@ -43,5 +43,5 @@ dependencies:
       - hydra-optuna-sweeper
       - hydra-colorlog
       - rootutils
-      - anemoi-datasets=0.5.28
-      - diresa-torch=1.2.1
+      - anemoi-datasets==0.5.28
+      - diresa-torch==1.2.1
