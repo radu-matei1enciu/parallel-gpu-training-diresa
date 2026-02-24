@@ -1,3 +1,5 @@
+_target_: src.models.opus_46_diresa_module.DiresaModule
+
 train: True
 model_weights: null
 epochs: 1
