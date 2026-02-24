@@ -1,8 +1,8 @@
-_target_: src.data.anemoi_module.AnemoiDataModule
+_target_: src.data.anemoi_datamodule.AnemoiDataModule
 
 num_workers: 0
 batch_size: 128
-data_dir: ${paths.data_dir}
+data_dir: ${paths.data_dir}era5_test.zarr
 splits:
   train:
     start: "1940-01-01"

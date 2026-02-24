@@ -44,7 +44,7 @@ class DiresaModule(LightningModule):
         stack_filters: list[int] = [256, 128, 64, 32],
         kernel_size: list[int] = [3, 3],
         dense_units: list[int] = [16],
-        activation: str = "ReLU",
+        activation: nn.Module = None,  # Hydra instantiates this via _target_
         # --- training ---
         lr: float = 1e-3,
         staged_training: bool = False,
@@ -66,7 +66,11 @@ class DiresaModule(LightningModule):
         super().__init__()
         self.save_hyperparameters(logger=False)
 
-        # ── Model ───────────────────────────────────────────────────────
+        # ── Resolve activation ────────────────────────────────────────
+        if activation is None:
+            activation = nn.ReLU()
+
+        # ── Model ─────────────────────────────────────────────────────
         self.diresa = Diresa.from_hyper_param(
             input_shape=input_shape,
             stack=stack,
@@ -78,8 +82,8 @@ class DiresaModule(LightningModule):
         if model_weights is not None:
             self.diresa = load_diresa(model_weights)
 
-        # ── Loss functions ──────────────────────────────────────────────
-        # Users can inject custom loss modules; sensible defaults otherwise.
+        # ── Loss functions ────────────────────────────────────────────
+        # Users can inject custom loss modules via config; sensible defaults otherwise.
         self.recon_loss_fn = recon_loss_fn or nn.MSELoss()
         self.cov_loss_fn = cov_loss_fn or LatentCovLoss()
         self.dist_loss_fn = dist_loss_fn or nn.MSELoss()
@@ -87,11 +91,11 @@ class DiresaModule(LightningModule):
         # Ordered: [recon, cov, dist]
         self.loss_weights = [recon_loss_weight, cov_loss_weight, dist_loss_weight]
 
-        # ── Filters ─────────────────────────────────────────────────────
+        # ── Filters ───────────────────────────────────────────────────
         self._input_filter = input_filter or (lambda x: x)
         self._target_filter = target_filter or (lambda x: x)
 
-        # ── Staged training state ───────────────────────────────────────
+        # ── Staged training state ─────────────────────────────────────
         self._encoder_frozen = False
 
     # ════════════════════════════════════════════════════════════════════
@@ -185,9 +189,9 @@ class DiresaModule(LightningModule):
         # ── Staged: encoder phase (cov + dist only) ─────────────────
         if self._in_encoder_phase:
             outputs = self.diresa._encode_with_distance(input_data, input_twin)
-            targets = (None, None)  # cov and dist don't need explicit targets
+            targets = (None, None)
             criteria = [self.cov_loss_fn, self.dist_loss_fn]
-            weights = self.loss_weights[1:]  # [cov_w, dist_w]
+            weights = self.loss_weights[1:]
             prefix = "encoder"
 
         # ── Staged: decoder phase (recon only) ──────────────────────
@@ -197,7 +201,7 @@ class DiresaModule(LightningModule):
             outputs = (recon,)
             targets = (target_data,)
             criteria = [self.recon_loss_fn]
-            weights = self.loss_weights[:1]  # [recon_w]
+            weights = self.loss_weights[:1]
             prefix = "decoder"
 
         # ── Joint training (all three losses) ───────────────────────
@@ -247,7 +251,6 @@ class DiresaModule(LightningModule):
         input_twin = self._input_filter(twin)
         target_data = self._target_filter(data)
 
-        # Always evaluate all three losses during validation
         outputs = self.diresa.forward(input_data, input_twin)
         targets = (target_data, None, None)
         criteria = [self.recon_loss_fn, self.cov_loss_fn, self.dist_loss_fn]

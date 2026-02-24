@@ -6,7 +6,7 @@ from torch.utils.data import ConcatDataset, DataLoader, Dataset, random_split
 from torchvision.transforms import transforms
 from anemoi.datasets import open_dataset
 
-from components.anemoi_dataset import AnemoiDataset
+from src.data.components.anemoi_dataset import AnemoiDataset
 
 class AnemoiDataModule(LightningDataModule):
     def __init__(
