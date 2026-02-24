@@ -10,9 +10,10 @@ stack: [ 1, 1, 1, 1 ]
 stack_filters: [ 256, 128, 64, 32 ]
 kernel_size: [ 3, 3 ]
 dense_units: [ 16 ]
-activation: ${as_class:"nn.ReLU()"}
-dist_loss_fc: ${as_class:"MSEDistLoss()"}
-recon_loss_weight: 1.
+activation:
+  _target_: torch.nn.ReLU
+dist_loss_fc:
+  _target_: diresa_torch.losses.loss_funcs.MSEDistLoss
 cov_loss_weight: 0.3
 dist_loss_weight: 1.
 
