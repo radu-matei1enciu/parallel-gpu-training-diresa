@@ -25,3 +25,4 @@ pytest          # tests
 
 anemoi-datasets==0.5.28
 diresa-torch==1.2.1
+tensorboard==2.20.0
