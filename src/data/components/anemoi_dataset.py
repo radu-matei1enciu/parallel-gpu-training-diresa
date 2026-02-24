@@ -12,7 +12,7 @@ from anemoi.datasets import open_dataset
 class AnemoiDataset(Dataset):
     def __init__(
         self,
-        data_path: str,
+        data_dir: str,
         start: str,
         end: str,
         thinning: int,
@@ -24,7 +24,7 @@ class AnemoiDataset(Dataset):
         self.reverse_lat = reverse_lat
         self.nan_value = nan_value
         self.ds = open_dataset(
-            data_path,
+            data_dir,
             start=start,
             end=end,
             thinning=thinning)
