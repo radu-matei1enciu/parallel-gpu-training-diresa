@@ -92,8 +92,8 @@ class DiresaModule(LightningModule):
         self.loss_weights = [recon_loss_weight, cov_loss_weight, dist_loss_weight]
 
         # ── Filters ───────────────────────────────────────────────────
-        self._input_filter = input_filter or (lambda x: x)
-        self._target_filter = target_filter or (lambda x: x)
+        self._input_filter = input_filter or self._identity
+        self._target_filter = target_filter or self._identity
 
         # ── Staged training state ─────────────────────────────────────
         self._encoder_frozen = False
@@ -325,3 +325,8 @@ class DiresaModule(LightningModule):
             input_filter=self._input_filter,
             target_filter=self._target_filter,
         )
+
+    @staticmethod
+    def _identity(x):
+        """Identity function used as default filter."""
+        return x
