@@ -1,4 +1,4 @@
-_target_: src.models.opus_46_diresa_module.DiresaModule
+_target_: src.models.02_diresa_module.DiresaModule
 
 # --- architecture ---
 input_shape: [1, 48, 96]

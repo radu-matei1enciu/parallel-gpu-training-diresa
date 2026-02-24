@@ -1,4 +1,4 @@
-_target_: src.models.opus_46_diresa_module.DiresaModule
+_target_: src.models.01_diresa_module.DiresaModule
 
 train: True
 model_weights: null

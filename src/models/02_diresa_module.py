@@ -80,7 +80,7 @@ class DiresaModule(LightningModule):
             activation=activation,
         )
         if model_weights is not None:
-            self.diresa = load_diresa(model_weights)
+            self.diresa = load_diresa(model = self.diresa, path=model_weights)
 
         # ── Loss functions ────────────────────────────────────────────
         # Users can inject custom loss modules via config; sensible defaults otherwise.
@@ -325,9 +325,3 @@ class DiresaModule(LightningModule):
             input_filter=self._input_filter,
             target_filter=self._target_filter,
         )
-
-    def save_model(self, path: str):
-        save_diresa(self.diresa, path)
-
-    def load_model(self, path: str):
-        self.diresa = load_diresa(path)
