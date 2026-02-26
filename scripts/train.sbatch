@@ -1,7 +1,18 @@
 #!/bin/bash
-# Schedule execution of many runs
-# Run from root folder with: bash scripts/schedule.sh
 
-python src/train.py trainer.max_epochs=5 logger=csv
+# Slurm options are put here:
+#SBATCH --job-name=parallel_diresa
+#SBATCH --output=%x.%j.log
+#SBATCH --time=0:30:00
+#SBATCH --nodes=1
+#SBATCH --gpus-per-node=2
+#SBATCH --partition=ampere_gpu
 
-python src/train.py trainer.max_epochs=10 logger=csv
+# Module commands
+module purge
+
+
+# Source commands
+
+
+# Nvidia??
