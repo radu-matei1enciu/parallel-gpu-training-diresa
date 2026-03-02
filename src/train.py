@@ -1,5 +1,6 @@
 from typing import Any, Dict, List, Optional, Tuple
-
+import os
+os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"
 import hydra
 import lightning as L
 import rootutils

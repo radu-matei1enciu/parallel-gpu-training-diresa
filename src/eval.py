@@ -1,5 +1,6 @@
 from typing import Any, Dict, List, Tuple
-
+import os
+os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"
 import hydra
 import rootutils
 from lightning import LightningDataModule, LightningModule, Trainer
