@@ -7,7 +7,7 @@ defaults:
   - data: anemoi
   - model: 02_diresa
   - callbacks: default
-  - logger: tensorboard # set logger here or use command line (e.g. `python train.py logger=tensorboard`)
+#  - logger: none
   - trainer: default
   - paths: default
   - extras: default
