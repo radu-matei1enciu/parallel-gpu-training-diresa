@@ -23,4 +23,11 @@ module load setuptools/80.9.0-GCCcore-13.3.0
 # Source commands
 source /data/brussel/vo/000/bvo00029/apps/Diresa/ampere_gpu/bin/activate
 
-# Nvidia??
+rsync -av "$VSC_DATA/parallel-gpu-training-diresa/data" "$VSC_SCRATCH"
+
+nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.total,memory.used,memory.free --format=csv -l 1 &
+GPU_MONITOR_PID=$!
+
+src/train.py
+
+kill $GPU_MONITOR_PID
