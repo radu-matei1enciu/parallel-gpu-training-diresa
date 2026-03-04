@@ -2,7 +2,7 @@
 
 # Slurm options are put here:
 #SBATCH --job-name=parallel_diresa
-#SBATCH --output=%x.%j.log
+#SBATCH --output=./logs/nvidia-smi/%x.%j.log
 #SBATCH --time=0:30:00
 #SBATCH --nodes=1
 #SBATCH --gpus-per-node=2
