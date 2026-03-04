@@ -8,14 +8,14 @@ from typing import Optional
 
 import torch
 import torch.nn as nn
-from lightning import LightningModule
-from lightning.pytorch.utilities.types import OptimizerLRScheduler
+from pytorch_lightning import LightningModule
+from pytorch_lightning.utilities.types import OptimizerLRScheduler
 from torch.optim import Adam
 
 from diresa_torch.arch.models import Diresa
 from diresa_torch.losses.loss_funcs import LatentCovLoss
 from diresa_torch.training.trainer import order_diresa
-from diresa_torch.utils.utils import save_diresa, load_diresa
+from diresa_torch.utils.utils import load_diresa
 
 
 class DiresaModule(LightningModule):

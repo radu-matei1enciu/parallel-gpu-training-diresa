@@ -1,0 +1,33 @@
+# @package _global_
+defaults:
+  - override /hydra/sweeper: optuna
+
+# The metric your LightningModule logs via self.log("your/metric", value)
+# Check your module for the exact string used
+optimized_metric: "val/???"
+
+hydra:
+  mode: "MULTIRUN"
+  sweeper:
+    _target_: hydra_plugins.hydra_optuna_sweeper.optuna_sweeper.OptunaSweeper
+    storage: null       # or "sqlite:///results.db" to persist results across runs
+    study_name: null    # give a name if using storage above
+    n_jobs: 1           # parallel workers, keep 1 unless you know what you're doing
+    direction: minimize # "minimize" for loss, "maximize" for accuracy/metric
+    n_trials: 20        # total number of runs (more = better search, more time)
+    sampler:
+      _target_: optuna.samplers.TPESampler
+      seed: 1234
+      n_startup_trials: 10  # random runs before Bayesian optimization kicks in
+                            # rule of thumb: ~half of n_trials
+    params:
+      # Syntax options:
+      #   continuous float:  model.lr: interval(0.00001, 0.01)
+      #   discrete choices:  model.dense_units: choice([8], [16], [32])
+      #   integer range:     model.encoder_epochs: range(5, 30)
+      #
+      # Use the full config path to the parameter, e.g. model.lr not just lr
+      # Avoid sweeping architecture params (shapes, stacks) — they can cause crashes
+
+      model.?1: interval(???, ???)
+      model.?2: choice(???, ???)

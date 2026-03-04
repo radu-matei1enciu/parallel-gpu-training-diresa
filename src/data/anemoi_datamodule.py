@@ -1,11 +1,6 @@
-from typing import Any, Dict, Optional, Tuple
-
-import torch
-from lightning import LightningDataModule
-from torch.utils.data import ConcatDataset, DataLoader, Dataset, random_split
-from torchvision.transforms import transforms
-from anemoi.datasets import open_dataset
-
+from typing import Dict, Optional
+from pytorch_lightning import LightningDataModule
+from torch.utils.data import DataLoader, Dataset
 from src.data.components.anemoi_dataset import AnemoiDataset
 
 class AnemoiDataModule(LightningDataModule):
