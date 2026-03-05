@@ -1,15 +1,20 @@
 # --------- pytorch --------- #
 torch==2.6.0
-torchvision>=0.15.0
-lightning>=2.0.0
-torchmetrics==1.8.2
+pytorch_lightning==2.5.2
+torchmetrics == 1.7.3
 
 # --------- hydra --------- #
 hydra-core==1.3.2
-hydra-colorlog==1.2.0
-hydra-optuna-sweeper==1.2.0
+
+# --------- diresa --------- #
+diresa-torch==1.2.2
+#diresa-torch==1.2.2rc1 # Current version on hpc as of 04/03/2026
+
+# --------- datasets --------- #
+anemoi-datasets==0.5.25
 
 # --------- loggers --------- #
+# tensorboard==2.18.0
 # wandb
 # neptune-client
 # mlflow
@@ -17,12 +22,6 @@ hydra-optuna-sweeper==1.2.0
 # aim>=3.16.2  # no lower than 3.16.2, see https://github.com/aimhubio/aim/issues/2550
 
 # --------- others --------- #
-rootutils       # standardizing the project root setup
-pre-commit      # hooks for applying linters on commit
-rich            # beautiful text formatting in terminal
-pytest          # tests
-# sh            # for running bash commands in some tests (linux/macos only)
-
-anemoi-datasets==0.5.28
-diresa-torch==1.2.1
-tensorboard==2.20.0
+rootutils == 1.0.7
+rich==13.7.1
+pytest==8.3.3
