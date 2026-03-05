@@ -5,7 +5,7 @@
 defaults:
   - _self_
   - data: netcdf
-  - model: diresa
+  - model: netcdf_diresa # Use netcdf_diresa when data is netcdf and use anemoi_diresa when data is anemoi
   - callbacks: default
 #  - logger: none
   - trainer: default
