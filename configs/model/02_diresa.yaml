@@ -1,11 +1,13 @@
 _target_: src.models.02_diresa_module.DiresaModule
 
 # --- architecture ---
-input_shape: [1, 48, 96]
+#input_shape: [1, 48, 96]
+input_shape: [2, 32, 64]
 stack: [1, 1, 1, 1]
 stack_filters: [256, 128, 64, 32]
 kernel_size: [3, 3]
-dense_units: [16]
+#dense_units: [16]
+dense_units: [14]
 activation:
   _target_: torch.nn.ReLU
 

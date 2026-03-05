@@ -1,0 +1,30 @@
+_target_: src.data.netcdf_datamodule.NetCDFDataModule
+
+num_workers: 0
+batch_size: 512
+data_dir: ${paths.data_dir}
+
+variables:
+  - msl
+  - z500
+
+patterns:
+  msl: era20c_msl_daily_naeu.nc
+  z500: era20c_z500_daily_naeu.nc
+
+scale:
+  msl_min: 94000.
+  msl_max: 107000.
+  z500_min: 43000.
+  z500_max: 58000.
+
+splits:
+  train:
+    start: 0
+    end: 36542
+  val:
+    start: 36542
+    end: 38542
+  test:
+    start: 38542
+    end: 40542
