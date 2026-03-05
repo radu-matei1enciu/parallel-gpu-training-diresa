@@ -23,5 +23,6 @@ nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.total,memory.us
 GPU_MONITOR_PID=$!
 
 python ../src/train.py data.data_dir=$VSC_SCRATCH/data/era5_test.zarr
+python src/train.py data.data_dir=$VSC_SCRATCH
 
 kill $GPU_MONITOR_PID
