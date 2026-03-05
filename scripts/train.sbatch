@@ -22,6 +22,6 @@ rsync -av "$VSC_DATA/parallel-gpu-training-diresa/data" "$VSC_SCRATCH"
 nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.total,memory.used,memory.free --format=csv -l 1 &
 GPU_MONITOR_PID=$!
 
-python ../src/train.py data.data_dir=$VSC_SCRATCH
+python ../src/train.py data.data_dir=$VSC_SCRATCH/data/era5_test.zarr
 
 kill $GPU_MONITOR_PID
