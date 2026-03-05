@@ -1,0 +1,31 @@
+_target_: src.models.diresa_module.DiresaModule
+
+# --- architecture ---
+input_shape: [1, 48, 96]
+stack: [1, 1, 1, 1]
+stack_filters: [256, 128, 64, 32]
+kernel_size: [3, 3]
+dense_units: [16]
+activation:
+  _target_: torch.nn.ReLU
+
+# --- training ---
+lr: 0.0005
+staged_training: False
+encoder_epochs: 10
+user_shuffle: False
+
+# --- losses ---
+recon_loss_weight: 1.0
+cov_loss_weight: 0.3
+dist_loss_weight: 1.0
+
+# Loss functions — use _target_ so Hydra instantiates them for you.
+# Set to null to use the module's defaults (MSELoss for recon/dist, LatentCovLoss for cov).
+recon_loss_fn: null
+cov_loss_fn: null
+dist_loss_fn:
+  _target_: diresa_torch.losses.loss_funcs.MSEDistLoss
+
+# --- misc ---
+model_weights: null
