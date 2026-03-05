@@ -1,6 +1,6 @@
 from typing import Dict, List, Optional
 
-from lightning import LightningDataModule
+from pytorch_lightning import LightningDataModule
 from torch.utils.data import DataLoader, Dataset
 
 from src.data.components.netcdf_dataset import NetCDFDataset
@@ -68,7 +68,7 @@ class NetCDFDataModule(LightningDataModule):
         return DataLoader(
             self.data_val,
             batch_size=self.hparams.batch_size,
-            shuffle=False,
+            shuffle=True,
             num_workers=self.hparams.num_workers,
         )
 
@@ -76,6 +76,6 @@ class NetCDFDataModule(LightningDataModule):
         return DataLoader(
             self.data_test,
             batch_size=self.hparams.batch_size,
-            shuffle=False,
+            shuffle=True,
             num_workers=self.hparams.num_workers,
         )
