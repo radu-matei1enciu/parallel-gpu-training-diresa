@@ -16,3 +16,5 @@ splits:
     start: "1940-01-16"
     end: "1958-06-20"
     thinning: 4
+
+# TODO implement merging two datasets!
