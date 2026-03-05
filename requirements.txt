@@ -12,6 +12,7 @@ diresa-torch==1.2.2
 
 # --------- datasets --------- #
 anemoi-datasets==0.5.25
+netCDF4==1.7.1.post2
 
 # --------- loggers --------- #
 # tensorboard==2.18.0

@@ -11,6 +11,7 @@
 # Module commands
 module purge
 module load PyTorch-Lightning/2.5.2-foss-2024a-CUDA-12.6.0
+#module load netcdf4-python/1.7.1.post2-foss-2024a
 module load Anemoi-Framework/2025.06-foss-2024a-CUDA-12.6.0
 module load pytest/8.3.3-GCCcore-13.3.0
 
