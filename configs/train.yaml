@@ -7,7 +7,7 @@ defaults:
   - data: anemoi
   - model: diresa
   - callbacks: default
-#  - logger: none
+  - logger: null
   - trainer: default
   - paths: default
   - extras: default
