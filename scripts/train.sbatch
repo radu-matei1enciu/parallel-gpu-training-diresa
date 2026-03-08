@@ -2,11 +2,11 @@
 
 # Slurm options are put here:
 #SBATCH --job-name=parallel_diresa
-#SBATCH --output=./logs/training/%x.%j.log
+#SBATCH --output=./logs/python/%x.%j.log
 #SBATCH --time=0:01:00
 #SBATCH --nodes=1
-#SBATCH --gpus-per-node=2
-#SBATCH --partition=ampere_gpu
+##SBATCH --gpus-per-node=2
+##SBATCH --partition=ampere_gpu
 #SBATCH --mail-user=radu-matei.enciu@student.kdg.be
 #SBATCH --mail-type=ALL
 
@@ -59,5 +59,7 @@ fi
 nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.total,memory.used,memory.free --format=csv -l 1 > ./logs/nvidia-smi/${SLURM_JOB_NAME}.${SLURM_JOB_ID}.log &
 GPU_MONITOR_PID=$!
 trap "kill $GPU_MONITOR_PID" EXIT
+
+sleep 5
 
 #python src/train.py experiment=$format/$experiment
