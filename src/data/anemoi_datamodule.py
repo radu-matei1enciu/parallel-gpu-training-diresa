@@ -9,7 +9,8 @@ class AnemoiDataModule(LightningDataModule):
         splits: Dict,
         data_dir: str,
         batch_size: int,
-        num_workers: int = 0
+        num_workers: int = 0,
+        **kwargs
     ) -> None:
         super().__init__()
 

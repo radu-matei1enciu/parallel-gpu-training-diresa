@@ -17,4 +17,7 @@ splits:
     end: "1958-06-20"
     thinning: 4
 
+input_shape: [1, 48, 96]
+dense_units: [16]
+
 # TODO implement merging two datasets!

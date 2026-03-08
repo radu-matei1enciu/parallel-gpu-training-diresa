@@ -28,3 +28,6 @@ splits:
   test:
     start: 38542
     end: 40542
+
+input_shape: [2, 32, 64]
+dense_units: [14]

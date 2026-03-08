@@ -17,6 +17,7 @@ class NetCDFDataModule(LightningDataModule):
         splits: Dict[str, Dict[str, int]],
         batch_size: int = 512,
         num_workers: int = 0,
+        **kwargs
     ) -> None:
         super().__init__()
         self.save_hyperparameters(logger=False)

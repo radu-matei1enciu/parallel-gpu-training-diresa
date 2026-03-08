@@ -1,0 +1,11 @@
+On zen5_himem test anemoi dataset once with as many cpus as we need ( no direct allocation )
+
+On ampere_gpu we have 10 nodes each with 2 gpus so 20 gpus
+- First we start with 4 gpus (2 nodes) and based on data we increase:
+    - If gpus are not constantly used, raise cpu count
+    - if cpus are not constantly used, raise gpu count
+    - Also look at num_of_workers, batch_size and other configs/hyperparams geert suggested
+
+Each test requires
+    - An experiment config
+    - A job to be ran with mentioned experiment and
