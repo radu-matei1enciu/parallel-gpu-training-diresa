@@ -5,8 +5,8 @@
 #SBATCH --output=./logs/python/%x.%j.log
 #SBATCH --time=0:01:00
 #SBATCH --nodes=1
-##SBATCH --gpus-per-node=2
-##SBATCH --partition=ampere_gpu
+#SBATCH --gpus-per-node=2
+#SBATCH --partition=ampere_gpu
 #SBATCH --mail-user=radu-matei.enciu@student.kdg.be
 #SBATCH --mail-type=ALL
 
@@ -60,6 +60,4 @@ nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.total,memory.us
 GPU_MONITOR_PID=$!
 trap "kill $GPU_MONITOR_PID" EXIT
 
-sleep 5
-
-#python src/train.py experiment=$format/$experiment
+python src/train.py experiment=$format/$experiment
