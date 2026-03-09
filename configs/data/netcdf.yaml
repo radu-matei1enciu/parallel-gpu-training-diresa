@@ -8,10 +8,6 @@ variables:
   - msl
   - z500
 
-patterns:
-  msl: era20c_msl_daily_naeu.nc
-  z500: era20c_z500_daily_naeu.nc
-
 scale:
   msl_min: 94000.
   msl_max: 107000.
@@ -20,14 +16,29 @@ scale:
 
 splits:
   train:
-    start: 0
-    end: 36542
+    msl_pattern: era20c_msl_daily_naeu.nc
+    z500_pattern: era20c_z500_daily_naeu.nc
+    pattern_values:
+      - source_id: era20c
+        variants:
+          - daily
+    range: [0, 36542]
   val:
-    start: 36542
-    end: 38542
+    msl_pattern: era20c_msl_daily_naeu.nc
+    z500_pattern: era20c_z500_daily_naeu.nc
+    pattern_values:
+      - source_id: era20c
+        variants:
+          - daily
+    range: [36542, 38542]
   test:
-    start: 38542
-    end: 40542
+    msl_pattern: era20c_msl_daily_naeu.nc
+    z500_pattern: era20c_z500_daily_naeu.nc
+    pattern_values:
+      - source_id: era20c
+        variants:
+          - daily
+    range: [38542, 40542]
 
 input_shape: [2, 32, 64]
 dense_units: [14]
