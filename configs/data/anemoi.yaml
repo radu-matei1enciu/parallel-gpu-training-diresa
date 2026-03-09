@@ -1,7 +1,10 @@
 _target_: src.data.anemoi_datamodule.AnemoiDataModule
 
+# For data loaders
 num_workers: 0
 batch_size: 128
+
+# For dataset
 splits:
   train:
     dataset: &ds1 ${paths.data_dir}/era5_test.zarr
@@ -19,5 +22,6 @@ splits:
     end: "1958-06-20"
     thinning: 4
 
+# For model-format combo
 input_shape: [1, 48, 96]
 dense_units: [16]

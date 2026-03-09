@@ -1,0 +1,73 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train.py experiment=example
+
+defaults:
+  - override /data: anemoi
+  - override /model: diresa
+  - override /logger: wandb
+  - override /trainer: ddp
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+tags: [""]
+trainer:
+  devices: 1
+  num_nodes: 1
+model:
+  # Architecture
+  stack: [1, 1, 1, 1]
+  stack_filters: [256, 128, 64, 32]
+  kernel_size: [3, 3]
+  # Training
+  staged_training: False
+  user_shuffle: False
+  epochs: 400
+  learning_rate: 0.0005
+  # Losses
+  recon_loss_weight: 1.
+  cov_loss_weight: 0.3
+  dist_loss_weight: 1.
+  # Other
+  model_weights: null
+
+data:
+  num_workers: 8
+  batch_size: 128
+
+  input_shape: [ 4, 48, 96 ]
+  dense_units: [ 16 ]
+
+  splits:
+    train:
+      ~dataset: null
+      join:
+        - dataset: &ds1 /scratch/brussel/vo/000/bvo00029/data/projects/era5_1940_2025_12h_naeu_v1/era5_1940_2025_12h_naeu_v1.zarr
+        - dataset: &ds2 /scratch/brussel/vo/000/bvo00029/data/projects/oras5_1958_2014_1D_naeu_v1/oras5_1958_2014_1D_naeu_v1.zarr
+          interpolate_frequency: &freq 12h
+          start: 1958
+          end: 2008
+      adjust: dates
+      thinning: 4
+    val:
+      ~dataset: null
+      join:
+        - dataset: *ds1
+        - dataset: *ds2
+          interpolate_frequency: *freq
+          start: 2009
+          end: 2011
+      adjust: dates
+      thinning: 4
+    test:
+      ~dataset: null
+      join:
+        - dataset: *ds1
+        - dataset: *ds2
+          interpolate_frequency: *freq
+          start: 2012
+          end: 2014
+      adjust: dates
+      thinning: 4

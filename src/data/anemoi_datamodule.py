@@ -23,15 +23,12 @@ class AnemoiDataModule(LightningDataModule):
         if not self.data_train and not self.data_val and not self.data_test:
             self.data_train = AnemoiDataset(
                 config=self.hparams.splits['train'],
-                nan_value=-1.
             )
             self.data_val = AnemoiDataset(
-                config=self.hparams.splits['val'],
-                nan_value=-1.
+                config=self.hparams.splits['val']
             )
             self.data_test = AnemoiDataset(
-                config=self.hparams.splits['test'],
-                nan_value=-1.
+                config=self.hparams.splits['test']
             )
 
     def train_dataloader(self):

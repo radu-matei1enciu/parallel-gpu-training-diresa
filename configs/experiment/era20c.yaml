@@ -1,0 +1,43 @@
+# @package _global_
+
+# to execute this experiment run:
+# python train.py experiment=example
+
+defaults:
+  - override /data: netcdf
+  - override /model: diresa
+  - override /logger: wandb
+  - override /trainer: ddp
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+tags: [""]
+
+trainer:
+  devices: 1
+  num_nodes: 1
+
+model:
+  # Architecture
+  stack: [1, 1, 1, 1]
+  stack_filters: [256, 128, 64, 32]
+  kernel_size: [3, 3]
+  # Training
+  staged_training: True
+  user_shuffle: False
+  epochs: 50
+  learning_rate: 0.001
+  # Losses
+  recon_loss_weight: 1.
+  cov_loss_weight: 0.1
+  dist_loss_weight: 1.
+  # Other
+  model_weights: null
+
+data:
+  num_workers: 0
+  batch_size: 512
+
+  input_shape: [ 2, 32, 64 ]
+  dense_units: [ 14 ]
