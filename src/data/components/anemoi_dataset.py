@@ -12,10 +12,7 @@ from anemoi.datasets import open_dataset
 class AnemoiDataset(Dataset):
     def __init__(
         self,
-        data_dir: str,
-        start: str,
-        end: str,
-        thinning: int,
+        config,
         scale: bool=True,
         reverse_lat: bool=True,
         nan_value: float=None
@@ -23,14 +20,10 @@ class AnemoiDataset(Dataset):
         self.scale = scale
         self.reverse_lat = reverse_lat
         self.nan_value = nan_value
-        self.ds = open_dataset(
-            data_dir,
-            start=start,
-            end=end,
-            thinning=thinning)
+        self.ds = open_dataset(**config)
 
-        if thinning is not None:
-            self.field_shape = [axis // thinning for axis in self.ds.field_shape]
+        if "thinning" in config:
+            self.field_shape = [axis // config["thinning"] for axis in self.ds.field_shape]
         else:
             self.field_shape = self.ds.field_shape
 

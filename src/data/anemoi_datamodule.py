@@ -7,7 +7,6 @@ class AnemoiDataModule(LightningDataModule):
     def __init__(
         self,
         splits: Dict,
-        data_dir: str,
         batch_size: int,
         num_workers: int = 0,
         **kwargs
@@ -23,24 +22,15 @@ class AnemoiDataModule(LightningDataModule):
     def setup(self, stage: Optional[str] = None):
         if not self.data_train and not self.data_val and not self.data_test:
             self.data_train = AnemoiDataset(
-                self.hparams.data_dir,
-                start=self.hparams.splits['train']['start'],
-                end=self.hparams.splits['train']['end'],
-                thinning=self.hparams.splits['train']['thinning'],
+                config=self.hparams.splits['train'],
                 nan_value=-1.
             )
             self.data_val = AnemoiDataset(
-                self.hparams.data_dir,
-                start=self.hparams.splits['val']['start'],
-                end=self.hparams.splits['val']['end'],
-                thinning=self.hparams.splits['val']['thinning'],
+                config=self.hparams.splits['val'],
                 nan_value=-1.
             )
             self.data_test = AnemoiDataset(
-                self.hparams.data_dir,
-                start=self.hparams.splits['test']['start'],
-                end=self.hparams.splits['test']['end'],
-                thinning=self.hparams.splits['test']['thinning'],
+                config=self.hparams.splits['test'],
                 nan_value=-1.
             )
 

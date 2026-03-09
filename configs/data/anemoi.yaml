@@ -2,22 +2,22 @@ _target_: src.data.anemoi_datamodule.AnemoiDataModule
 
 num_workers: 0
 batch_size: 128
-data_dir: ${paths.data_dir}era5_test.zarr
 splits:
   train:
+    dataset: &ds1 ${paths.data_dir}/era5_test.zarr
     start: "1940-01-01"
     end: "1940-01-15"
     thinning: 4
   val:
+    dataset: *ds1
     start: "1940-01-21"
     end: "1940-02-01"
     thinning: 4
   test:
+    dataset: *ds1
     start: "1940-01-16"
     end: "1958-06-20"
     thinning: 4
 
 input_shape: [1, 48, 96]
 dense_units: [16]
-
-# TODO implement merging two datasets!
