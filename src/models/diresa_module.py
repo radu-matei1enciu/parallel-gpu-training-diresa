@@ -485,7 +485,7 @@ class DiresaModule(LightningModule):
         # logging system.
         for name, loss_val in zip(loss_names, individual_losses):
             self.log(
-                f"train/{prefix}_{name}_loss",
+                f"train/{name}_loss",
                 loss_val,
                 on_step=False,       # Don't log every batch (matches original which
                 on_epoch=True,       # only logs epoch averages at line 270).
@@ -494,7 +494,7 @@ class DiresaModule(LightningModule):
         # The total weighted loss.
         # Mirrors the "WeightedLoss" entry in __loss_string_repr (line 40).
         self.log(
-            f"train/{prefix}_total_loss",
+            f"train/total_loss",
             total_loss,
             on_step=False,
             on_epoch=True,
@@ -555,8 +555,8 @@ class DiresaModule(LightningModule):
         # returned as a dict. Lightning handles averaging via on_epoch=True.
         # The "_val" suffix mirrors loss_suffix="_val" at trainer.py line 258.
         for name, loss_val in zip(loss_names, individual_losses):
-            self.log(f"val/{prefix}_{name}_loss", loss_val, on_step=False, on_epoch=True)
-        self.log(f"val/{prefix}_total_loss", total_loss, on_step=False, on_epoch=True, prog_bar=True)
+            self.log(f"val/{name}_loss", loss_val, on_step=False, on_epoch=True)
+        self.log(f"val/total_loss", total_loss, on_step=False, on_epoch=True, prog_bar=True)
 
         return total_loss
 
