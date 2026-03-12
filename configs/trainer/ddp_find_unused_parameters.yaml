@@ -1,9 +1,8 @@
 defaults:
   - default
 
-strategy: "ddp_find_unused_parameters"
+strategy: "ddp_find_unused_parameters_true"
 accelerator: gpu
 devices: 1
 num_nodes: 1
 sync_batchnorm: True
-precision: bf16-mixed

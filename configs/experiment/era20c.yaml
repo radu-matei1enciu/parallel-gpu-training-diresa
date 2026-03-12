@@ -15,8 +15,10 @@ defaults:
 tags: ["netcdf"]
 
 trainer:
-  devices: 2
+  devices: 1
   num_nodes: 1
+  min_epochs: 1
+  max_epochs: 1
 
 model:
   # Architecture
@@ -24,10 +26,10 @@ model:
   stack_filters: [256, 128, 64, 32]
   kernel_size: [3, 3]
   # Training
-  staged_training: True
+  staged_training: False
   user_shuffle: False
-  epochs: 1
-  learning_rate: 0.001
+  encoder_epochs: 1
+  lr: 0.001
   # Losses
   recon_loss_weight: 1.
   cov_loss_weight: 0.1

@@ -14,8 +14,11 @@ defaults:
 
 tags: ["anemoi"]
 trainer:
-  devices: 4
-  num_nodes: 2
+  devices: 1
+  num_nodes: 1
+  min_epochs: 1
+  max_epochs: 1
+
 model:
   # Architecture
   stack: [1, 1, 1, 1]
@@ -24,12 +27,12 @@ model:
   # Training
   staged_training: False
   user_shuffle: False
-  epochs: 400
-  learning_rate: 0.0005
+  encoder_epochs: 1
+  lr: 0.0005
   # Losses
-  recon_loss_weight: 1.
+  recon_loss_weight: 1.0
   cov_loss_weight: 0.3
-  dist_loss_weight: 1.
+  dist_loss_weight: 1.0
   # Other
   model_weights: null
 
@@ -44,8 +47,10 @@ data:
     train:
       ~dataset: null
       join:
-        - dataset: &ds1 /scratch/brussel/vo/000/bvo00029/data/projects/era5_1940_2025_12h_naeu_v1/era5_1940_2025_12h_naeu_v1.zarr
-        - dataset: &ds2 /scratch/brussel/vo/000/bvo00029/data/projects/oras5_1958_2014_1D_naeu_v1/oras5_1958_2014_1D_naeu_v1.zarr
+#        - dataset: &ds1 /scratch/brussel/vo/000/bvo00029/data/projects/era5_1940_2025_12h_naeu_v1/era5_1940_2025_12h_naeu_v1.zarr
+#        - dataset: &ds2 /scratch/brussel/vo/000/bvo00029/data/projects/oras5_1958_2014_1D_naeu_v1/oras5_1958_2014_1D_naeu_v1.zarr
+        - dataset: &ds1 ./data/era5_test_zarr
+        - dataset: &ds2 ./data/era5_test_zarr
           interpolate_frequency: &freq 12h
           start: 1958
           end: 2008
