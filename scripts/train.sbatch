@@ -1,10 +1,10 @@
 #!/bin/bash
 
 # Slurm options are put here:
-#SBATCH --job-name=era20c_4gpu
+#SBATCH --job-name=era20c_test
 #SBATCH --output=./logs/python/%x.%j.log
 #SBATCH --time=0:05:00
-#SBATCH --nodes=2
+#SBATCH --nodes=1
 #SBATCH --gpus-per-node=2
 #SBATCH --cpus-per-gpu=4
 #SBATCH --mem=48G

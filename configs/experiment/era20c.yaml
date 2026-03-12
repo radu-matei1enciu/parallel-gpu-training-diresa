@@ -15,8 +15,8 @@ defaults:
 tags: ["netcdf"]
 
 trainer:
-  devices: 4
-  num_nodes: 2
+  devices: 2
+  num_nodes: 1
 
 model:
   # Architecture
