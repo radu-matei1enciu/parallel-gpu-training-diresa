@@ -7,16 +7,16 @@ defaults:
   - override /data: netcdf
   - override /model: diresa
   - override /logger: wandb
-  - override /trainer: ddp
+  - override /trainer: ddp_find_unused_parameters
 
 # all parameters below will be merged with parameters from default configurations set above
 # this allows you to overwrite only specified parameters
 
-tags: [""]
+tags: ["netcdf"]
 
 trainer:
-  devices: 1
-  num_nodes: 1
+  devices: 4
+  num_nodes: 2
 
 model:
   # Architecture
@@ -26,7 +26,7 @@ model:
   # Training
   staged_training: True
   user_shuffle: False
-  epochs: 50
+  epochs: 1
   learning_rate: 0.001
   # Losses
   recon_loss_weight: 1.
@@ -36,8 +36,8 @@ model:
   model_weights: null
 
 data:
-  num_workers: 0
-  batch_size: 512
+  num_workers: 4
+  batch_size: 64
 
   input_shape: [ 2, 32, 64 ]
   dense_units: [ 14 ]

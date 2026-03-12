@@ -7,15 +7,15 @@ defaults:
   - override /data: anemoi
   - override /model: diresa
   - override /logger: wandb
-  - override /trainer: ddp
+  - override /trainer: ddp_find_unused_parameters
 
 # all parameters below will be merged with parameters from default configurations set above
 # this allows you to overwrite only specified parameters
 
-tags: [""]
+tags: ["anemoi"]
 trainer:
-  devices: 1
-  num_nodes: 1
+  devices: 4
+  num_nodes: 2
 model:
   # Architecture
   stack: [1, 1, 1, 1]

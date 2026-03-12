@@ -1,11 +1,13 @@
 #!/bin/bash
 
 # Slurm options are put here:
-#SBATCH --job-name=parallel_diresa
+#SBATCH --job-name=era20c_4gpu
 #SBATCH --output=./logs/python/%x.%j.log
-#SBATCH --time=0:01:00
-#SBATCH --nodes=1
+#SBATCH --time=0:05:00
+#SBATCH --nodes=2
 #SBATCH --gpus-per-node=2
+#SBATCH --cpus-per-gpu=4
+#SBATCH --mem=48G
 #SBATCH --partition=ampere_gpu
 #SBATCH --mail-user=radu-matei.enciu@student.kdg.be
 #SBATCH --mail-type=ALL
@@ -51,10 +53,13 @@ case $format in
     anemoi)  module load Anemoi-Framework/2025.06-foss-2024a-CUDA-12.6.0 ;;
     netcdf)  module load netcdf4-python/1.7.1.post2-foss-2024a ;;
 esac
+module load wandb/0.20.1-GCC-13.3.0
 module load PyTorch-Lightning/2.5.2-foss-2024a-CUDA-12.6.0
 module load pytest/8.3.3-GCCcore-13.3.0
 
 source /data/brussel/vo/000/bvo00029/apps/Diresa/ampere_gpu/bin/activate
+
+export WANDB_API_KEY=$(cat $HOME/.secrets/wandb_apie_key)
 
 if [ "$sync" = "true" ]; then
   rsync -av $DATA $SCRATCH

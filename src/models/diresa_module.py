@@ -12,7 +12,7 @@ from diresa_torch.arch.models import Diresa
 from diresa_torch.losses.loss_funcs import LatentCovLoss
 from diresa_torch.training.trainer import order_diresa
 from diresa_torch.utils.utils import load_diresa
-
+from diresa_torch.losses.loss_funcs import MSEDistLoss
 
 class DiresaModule(LightningModule):
     """
@@ -137,7 +137,7 @@ class DiresaModule(LightningModule):
         # Here we store them individually with defaults, allowing Hydra overrides.
         self.recon_loss_fn = recon_loss_fn or nn.MSELoss()   # criteria[0]
         self.cov_loss_fn = cov_loss_fn or LatentCovLoss()    # criteria[1]
-        self.dist_loss_fn = dist_loss_fn or nn.MSELoss()     # criteria[2]
+        self.dist_loss_fn = dist_loss_fn or MSEDistLoss()     # criteria[2]
 
         # Mirrors: trainer.py line 131 'loss_weights: list = [1.0, 1.0, 1.0]'
         # Ordered [recon, cov, dist] — same indexing used in staged slicing below.
@@ -487,6 +487,7 @@ class DiresaModule(LightningModule):
             self.log(
                 f"train/{name}_loss",
                 loss_val,
+                sync_dist=True,
                 on_step=False,       # Don't log every batch (matches original which
                 on_epoch=True,       # only logs epoch averages at line 270).
                 prog_bar=False,
@@ -496,6 +497,7 @@ class DiresaModule(LightningModule):
         self.log(
             f"train/total_loss",
             total_loss,
+            sync_dist=True,
             on_step=False,
             on_epoch=True,
             prog_bar=True,
@@ -555,8 +557,8 @@ class DiresaModule(LightningModule):
         # returned as a dict. Lightning handles averaging via on_epoch=True.
         # The "_val" suffix mirrors loss_suffix="_val" at trainer.py line 258.
         for name, loss_val in zip(loss_names, individual_losses):
-            self.log(f"val/{name}_loss", loss_val, on_step=False, on_epoch=True)
-        self.log(f"val/total_loss", total_loss, on_step=False, on_epoch=True, prog_bar=True)
+            self.log(f"val/{name}_loss", loss_val, sync_dist=True, on_step=False, on_epoch=True)
+        self.log(f"val/total_loss", total_loss, sync_dist=True, on_step=False, on_epoch=True, prog_bar=True)
 
         return total_loss
 
@@ -605,8 +607,8 @@ class DiresaModule(LightningModule):
         # loss_suffix="_eval" in the original (line 381).
         # Here we use "test/" prefix for Lightning convention.
         for name, loss_val in zip(["recon", "cov", "dist"], individual_losses):
-            self.log(f"test/{name}_loss", loss_val, on_step=False, on_epoch=True)
-        self.log("test/total_loss", total_loss, on_step=False, on_epoch=True)
+            self.log(f"test/{name}_loss", loss_val, sync_dist=True, on_step=False, on_epoch=True)
+        self.log("test/total_loss", total_loss, sync_dist=True, on_step=False, on_epoch=True)
 
         return total_loss
 

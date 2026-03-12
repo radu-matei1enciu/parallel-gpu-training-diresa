@@ -16,7 +16,7 @@ netCDF4==1.7.1.post2
 
 # --------- loggers --------- #
 # tensorboard==2.18.0
-# wandb
+wandb==0.20.1
 # neptune-client
 # mlflow
 # comet-ml
