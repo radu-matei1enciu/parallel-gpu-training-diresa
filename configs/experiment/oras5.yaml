@@ -7,14 +7,14 @@ defaults:
   - override /data: anemoi
   - override /model: diresa
   - override /logger: wandb
-  - override /trainer: ddp_find_unused_parameters
+  - override /trainer: ddp_find_unused_parameters_new
 
 # all parameters below will be merged with parameters from default configurations set above
 # this allows you to overwrite only specified parameters
 
 tags: ["anemoi"]
 trainer:
-  devices: 1
+  devices: 2
   num_nodes: 1
   min_epochs: 1
   max_epochs: 1
@@ -25,7 +25,7 @@ model:
   stack_filters: [256, 128, 64, 32]
   kernel_size: [3, 3]
   # Training
-  staged_training: False
+  staged_training: True
   user_shuffle: False
   encoder_epochs: 1
   lr: 0.0005
