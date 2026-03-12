@@ -59,7 +59,7 @@ module load pytest/8.3.3-GCCcore-13.3.0
 
 source /data/brussel/vo/000/bvo00029/apps/Diresa/ampere_gpu/bin/activate
 
-export WANDB_API_KEY=$(cat $HOME/.secrets/wandb_apie_key)
+export WANDB_API_KEY=$(cat $HOME/.secrets/wandb_api_key)
 
 if [ "$sync" = "true" ]; then
   rsync -av $DATA $SCRATCH
