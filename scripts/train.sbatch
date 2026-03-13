@@ -15,6 +15,7 @@
 DATA="$VSC_DATA/parallel-gpu-training-diresa/data"
 SCRATCH="$VSC_SCRATCH"
 EXPERIMENT_DIR=./configs/experiment
+WANDB_API_KEY_DIR=$HOME/.secrets/wandb_apie_key
 
 usage() {
     echo "Usage: sbatch $(basename $0) -e <experiment> [-s]"
@@ -59,7 +60,7 @@ module load pytest/8.3.3-GCCcore-13.3.0
 
 source /data/brussel/vo/000/bvo00029/apps/Diresa/ampere_gpu/bin/activate
 
-export WANDB_API_KEY=$(cat $HOME/.secrets/wandb_apie_key)
+export WANDB_API_KEY=$(cat $WANDB_API_KEY_DIR)
 
 if [ "$sync" = "true" ]; then
   rsync -av $DATA $SCRATCH

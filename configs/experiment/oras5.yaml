@@ -7,7 +7,7 @@ defaults:
   - override /data: anemoi
   - override /model: diresa
   - override /logger: wandb
-  - override /trainer: ddp_find_unused_parameters_new
+  - override /trainer: ddp_staged
 
 # all parameters below will be merged with parameters from default configurations set above
 # this allows you to overwrite only specified parameters
@@ -25,7 +25,7 @@ model:
   stack_filters: [256, 128, 64, 32]
   kernel_size: [3, 3]
   # Training
-  staged_training: True
+  staged_training: False
   user_shuffle: False
   encoder_epochs: 1
   lr: 0.0005
@@ -47,10 +47,8 @@ data:
     train:
       ~dataset: null
       join:
-#        - dataset: &ds1 /scratch/brussel/vo/000/bvo00029/data/projects/era5_1940_2025_12h_naeu_v1/era5_1940_2025_12h_naeu_v1.zarr
-#        - dataset: &ds2 /scratch/brussel/vo/000/bvo00029/data/projects/oras5_1958_2014_1D_naeu_v1/oras5_1958_2014_1D_naeu_v1.zarr
-        - dataset: &ds1 ./data/era5_test_zarr
-        - dataset: &ds2 ./data/era5_test_zarr
+        - dataset: &ds1 /scratch/brussel/vo/000/bvo00029/data/projects/era5_1940_2025_12h_naeu_v1/era5_1940_2025_12h_naeu_v1.zarr
+        - dataset: &ds2 /scratch/brussel/vo/000/bvo00029/data/projects/oras5_1958_2014_1D_naeu_v1/oras5_1958_2014_1D_naeu_v1.zarr
           interpolate_frequency: &freq 12h
           start: 1958
           end: 2008

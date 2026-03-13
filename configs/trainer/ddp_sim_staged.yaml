@@ -1,0 +1,10 @@
+defaults:
+  - default
+
+# simulate DDP on CPU, useful for debugging
+accelerator: cpu
+devices: 2
+strategy:
+  _target_: pytorch_lightning.strategies.DDPStrategy
+  start_method: spawn  # CPU/HPC-safe (replaces ddp_sim)
+  find_unused_parameters: true  # fixes unused params error

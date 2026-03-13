@@ -82,7 +82,7 @@ class NetCDFDataModule(LightningDataModule):
 
 
     def setup(self, stage: Optional[str] = None) -> None:
-        if self.data_train and self.data_val and self.data_test:
+        if self.data_train is not None and self.data_val is not None and self.data_test is not None:
             return
 
         self.data_train = read_nc(directory=self.hparams.data_dir,
