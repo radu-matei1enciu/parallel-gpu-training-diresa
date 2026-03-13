@@ -17,7 +17,7 @@ trainer:
   devices: 2
   num_nodes: 1
   min_epochs: 1
-  max_epochs: 1
+  max_epochs: 30
 
 model:
   # Architecture
@@ -27,7 +27,7 @@ model:
   # Training
   staged_training: False
   user_shuffle: False
-  encoder_epochs: 1
+  encoder_epochs: 30
   lr: 0.0005
   # Losses
   recon_loss_weight: 1.0
