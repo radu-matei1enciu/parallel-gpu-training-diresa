@@ -15,7 +15,7 @@
 DATA="$VSC_DATA/parallel-gpu-training-diresa/data"
 SCRATCH="$VSC_SCRATCH"
 EXPERIMENT_DIR=./configs/experiment
-WANDB_API_KEY_DIR=$HOME/.secrets/wandb_apie_key
+WANDB_API_KEY_DIR=$HOME/.secrets/wandb_api_key
 
 usage() {
     echo "Usage: sbatch $(basename $0) -e <experiment> [-s]"
