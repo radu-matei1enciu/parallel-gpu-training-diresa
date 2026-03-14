@@ -20,8 +20,6 @@ DATA="$VSC_DATA/parallel-gpu-training-diresa/data"
 SCRATCH="$VSC_SCRATCH"
 EXPERIMENT_DIR=./configs/experiment
 WANDB_API_KEY_DIR=$HOME/.secrets/wandb_api_key
-GPUS_TOTAL=${SLURM_GPUS:-0}
-NODES=${SLURM_NODES:-0}
 
 usage() {
     echo "Usage: sbatch $(basename $0) -e <experiment> [-s]"
@@ -76,4 +74,4 @@ nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.total,memory.us
 GPU_MONITOR_PID=$!
 trap "kill $GPU_MONITOR_PID" EXIT
 
-srun python src/train.py experiment=$experiment trainer.devices=$GPUS_TOTAL trainer.num_nodes=$NODES
+srun python src/train.py experiment=$experiment trainer.devices=$SLURM_JOB_GPUS trainer.num_nodes=$SLURM_NNODES
