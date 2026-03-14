@@ -9,8 +9,8 @@
 #SBATCH --gpus-per-node=1
 #SBATCH --ntasks-per-gpu=1
 
-##SBATCH --cpus-per-task=4
-##SBATCH --mem-per-cpu=12G
+#SBATCH --cpus-per-task=4
+#SBATCH --mem-per-cpu=12G
 
 #SBATCH --partition=ampere_gpu
 #SBATCH --mail-user=radu-matei.enciu@student.kdg.be
