@@ -1,4 +1,5 @@
 _target_: src.data.netcdf_datamodule.NetCDFDataModule
+name: netcdf
 
 num_workers: 0
 batch_size: 512

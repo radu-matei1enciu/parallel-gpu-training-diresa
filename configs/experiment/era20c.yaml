@@ -12,13 +12,20 @@ defaults:
 # all parameters below will be merged with parameters from default configurations set above
 # this allows you to overwrite only specified parameters
 
-tags: ["netcdf"]
 test: false
+
 trainer:
   devices: 2
   num_nodes: 1
   min_epochs: 1
   max_epochs: 100
+
+logger:
+  wandb:
+    tags:
+      - "${data.name}"
+      - "gpus_${trainer.devices}"
+    name: "${data.name}-gpus_${trainer.devices}"
 
 model:
   # Architecture

@@ -1,4 +1,5 @@
 _target_: src.data.anemoi_datamodule.AnemoiDataModule
+name: anemoi
 
 # For data loaders
 num_workers: 0
