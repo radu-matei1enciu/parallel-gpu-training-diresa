@@ -13,6 +13,8 @@ defaults:
 # this allows you to overwrite only specified parameters
 
 tags: ["anemoi"]
+test: false
+
 trainer:
   devices: 2
   num_nodes: 1

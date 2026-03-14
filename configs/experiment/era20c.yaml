@@ -13,7 +13,7 @@ defaults:
 # this allows you to overwrite only specified parameters
 
 tags: ["netcdf"]
-
+test: false
 trainer:
   devices: 2
   num_nodes: 1
