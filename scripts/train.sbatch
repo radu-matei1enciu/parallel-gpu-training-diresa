@@ -74,4 +74,7 @@ nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.total,memory.us
 GPU_MONITOR_PID=$!
 trap "kill $GPU_MONITOR_PID" EXIT
 
+echo "GPUS_PER_NODE=$SLURM_GPUS_PER_NODE"
+echo "NNODES=$SLURM_NNODES"
+
 srun python src/train.py experiment=$experiment trainer.devices=$SLURM_GPUS_PER_NODE trainer.num_nodes=$SLURM_NNODES
