@@ -46,7 +46,7 @@ model:
 
 data:
   num_workers: 4
-  batch_size: 64
+  batch_size: 512
 
   input_shape: [ 2, 32, 64 ]
   dense_units: [ 14 ]
