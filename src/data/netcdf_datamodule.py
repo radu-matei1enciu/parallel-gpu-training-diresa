@@ -111,9 +111,6 @@ class NetCDFDataModule(LightningDataModule):
             batch_size=self.hparams.batch_size,
             shuffle=True,
             num_workers=self.hparams.num_workers,
-            pin_memory=True,
-            persistent_workers=True,
-            prefetch_factor=2
         )
 
     def val_dataloader(self) -> DataLoader:
@@ -122,9 +119,6 @@ class NetCDFDataModule(LightningDataModule):
             batch_size=self.hparams.batch_size,
             shuffle=True,
             num_workers=self.hparams.num_workers,
-            pin_memory=True,
-            persistent_workers=True,
-            prefetch_factor=2
         )
 
     def test_dataloader(self) -> DataLoader:
@@ -133,7 +127,4 @@ class NetCDFDataModule(LightningDataModule):
             batch_size=self.hparams.batch_size,
             shuffle=True,
             num_workers=self.hparams.num_workers,
-            pin_memory=True,
-            persistent_workers=True,
-            prefetch_factor=2
         )

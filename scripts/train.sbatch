@@ -3,14 +3,14 @@
 # Slurm options are put here:
 #SBATCH --job-name=era20c
 #SBATCH --output=./logs/python/%x.%j.log
-#SBATCH --time=0:00:30
+#SBATCH --time=0:10:00
 
 #SBATCH --nodes=1
 #SBATCH --gpus-per-node=1
-#SBATCH --ntasks-per-gpu=1
+#SBATCH --ntasks-per-node=1
 
 #SBATCH --cpus-per-task=4
-#SBATCH --mem-per-cpu=12G
+#SBATCH --mem-per-cpu=2G
 
 #SBATCH --partition=ampere_gpu
 #SBATCH --mail-user=radu-matei.enciu@student.kdg.be

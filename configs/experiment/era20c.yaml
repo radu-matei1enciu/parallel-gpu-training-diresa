@@ -7,7 +7,7 @@ defaults:
   - override /data: netcdf
   - override /model: diresa
   - override /logger: wandb
-  - override /trainer: ddp_staged
+  - override /trainer: ddp
 
 # all parameters below will be merged with parameters from default configurations set above
 # this allows you to overwrite only specified parameters
@@ -45,7 +45,8 @@ model:
   model_weights: null
 
 data:
-  num_workers: 4
+  data_dir: /scratch/brussel/vo/000/bvo00002/vsc21182/
+  num_workers: 0 
   batch_size: 512
 
   input_shape: [ 2, 32, 64 ]
