@@ -1,10 +1,7 @@
 import subprocess
-import pytorch_lightning as L
 import torch
 import torch.distributed as dist
-import wandb
-from pytorch_lightning import Callback, LightningModule, Trainer
-from pytorch_lightning.loggers import WandbLogger
+from pytorch_lightning import Callback
 
 class MultiNodeCallback(Callback):
     def __init__(self, log_every_n_steps: int = 10):
