@@ -4,6 +4,7 @@ import torch
 import torch.distributed as dist
 import wandb
 from pytorch_lightning import Callback, LightningModule, Trainer
+from pytorch_lightning.loggers import WandbLogger
 
 class MultiNodeCallback(Callback):
     def __init__(self, log_every_n_steps: int = 10):
@@ -17,10 +18,14 @@ class MultiNodeCallback(Callback):
         run_id_list = [None]
 
         if rank == 0:
-            # WandbLogger already called wandb.init() on rank 0 — just grab the ID.
-            # Accessing .experiment triggers the lazy init if not yet done.
-            run_id_list = [trainer.logger.experiment.id]
-
+            wandb_logger = next(
+                (l for l in trainer.loggers if isinstance(l, WandbLogger)),
+                None
+            )
+            if wandb_logger is None:
+                print("No WandbLogger found — skipping shared mode")
+                return
+            run_id_list = [wandb_logger.experiment.id]
         # Broadcast run ID from rank 0 to ALL ranks across all nodes
         if dist.is_available() and dist.is_initialized():
             dist.broadcast_object_list(run_id_list, src=0)
