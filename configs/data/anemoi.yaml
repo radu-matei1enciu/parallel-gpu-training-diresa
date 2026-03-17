@@ -8,20 +8,8 @@ batch_size: 128
 # For dataset
 splits:
   train:
-    dataset: &ds1 ${paths.data_dir}/era5_test.zarr
-    start: "1940-01-01"
-    end: "1940-01-15"
-    thinning: 4
   val:
-    dataset: *ds1
-    start: "1940-01-21"
-    end: "1940-02-01"
-    thinning: 4
   test:
-    dataset: *ds1
-    start: "1940-01-16"
-    end: "1958-06-20"
-    thinning: 4
 
 # For model-format combo
 input_shape: [1, 48, 96]

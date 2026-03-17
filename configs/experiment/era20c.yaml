@@ -24,8 +24,8 @@ logger:
   wandb:
     tags:
       - "${data.name}"
-      - "gpus_${trainer.devices}"
-    name: "${data.name}-gpus_${trainer.devices}"
+      - "gpus_${trainer.devices}_nodes_${trainer.num_nodes}"
+    name: "${data.name}-gpus_${trainer.devices}_nodes_${trainer.num_nodes}"
 
 model:
   # Architecture

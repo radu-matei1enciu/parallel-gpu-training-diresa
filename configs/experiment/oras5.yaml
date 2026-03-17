@@ -24,8 +24,8 @@ logger:
   wandb:
     tags:
       - "${data.name}"
-      - "gpus_${trainer.devices}"
-    name: "${data.name}-gpus_${trainer.devices}"
+      - "gpus_${trainer.devices}_nodes_${trainer.num_nodes}"
+    name: "${data.name}-gpus_${trainer.devices}_nodes_${trainer.num_nodes}"
 
 model:
   # Architecture
@@ -53,7 +53,6 @@ data:
 
   splits:
     train:
-      ~dataset: null
       join:
         - dataset: &ds1 /scratch/brussel/vo/000/bvo00002/vsc21182/era5_1940_2025_12h_naeu_v1.zarr
         - dataset: &ds2 /scratch/brussel/vo/000/bvo00002/vsc21182/oras5_1958_2014_1D_naeu_v1.zarr
@@ -63,7 +62,6 @@ data:
       adjust: dates
       thinning: 4
     val:
-      ~dataset: null
       join:
         - dataset: *ds1
         - dataset: *ds2
@@ -73,7 +71,6 @@ data:
       adjust: dates
       thinning: 4
     test:
-      ~dataset: null
       join:
         - dataset: *ds1
         - dataset: *ds2
