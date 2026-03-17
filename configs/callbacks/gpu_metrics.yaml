@@ -1,3 +1,0 @@
-gpu_metrics:
-  _target_: src.callbacks.gpu_metrics.AllGPUMetricsCallback
-  log_every_n_steps: 10
