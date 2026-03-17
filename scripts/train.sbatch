@@ -77,4 +77,10 @@ trap "kill $GPU_MONITOR_PID" EXIT
 echo "GPUS_PER_NODE=$SLURM_GPUS_PER_NODE"
 echo "NNODES=$SLURM_NNODES"
 
+if [ -z "$WANDB_RUN_ID" ]; then
+  WANDB_RUN_ID=$(python -c "import wandb; print(wandb.util.generate_id())")
+  export WANDB_RUN_ID
+fi
+echo "Shared WANDB_RUN_ID: $WANDB_RUN_ID
+
 srun python src/train.py experiment=$experiment trainer.devices=$SLURM_GPUS_PER_NODE trainer.num_nodes=$SLURM_NNODES

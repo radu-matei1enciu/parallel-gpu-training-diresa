@@ -10,6 +10,53 @@ from pytorch_lightning import Callback, LightningDataModule, LightningModule, Tr
 from pytorch_lightning.loggers import Logger
 from omegaconf import DictConfig
 from torch import set_float32_matmul_precision
+import wandb
+import os
+
+
+def init_shared_wandb(cfg: DictConfig):
+    """Initialize W&B shared mode on every rank/node for system graphs in one run."""
+    # Get ranks from launcher env (srun propagates these)
+    global_rank = int(os.environ.get("SLURM_PROCID", 0))
+    local_rank = int(os.environ.get("LOCAL_RANK", 0))
+    world_size = int(os.environ.get("WORLD_SIZE", 1))
+    node_rank = int(os.environ.get("SLURM_NODEID", 0))  # Node index for multi-node
+
+    # Unique label per GPU: node0-rank2-gpu0
+    x_label = f"node{node_rank}-rank{global_rank}-gpu{local_rank}"
+
+    # Consistent run ID across all processes (from env or auto-generate on rank 0)
+    run_id = os.environ.get("WANDB_RUN_ID")
+    if run_id is None and global_rank == 0:
+        run_id = wandb.util.generate_id()  # Unique ID on primary
+        os.environ["WANDB_RUN_ID"] = run_id  # Propagate? But srun doesn't share post-start
+
+    # Shared settings
+    settings = wandb.Settings(
+        mode="shared",
+        start_method="fork",  # Safe for Lightning DDP
+    )
+
+    # Init on every process with same project/entity/run_id
+    wandb.init(
+        project=cfg.logger.wandb.project,
+        entity=cfg.logger.wandb.entity,
+        id=run_id,
+        config=cfg,  # Log full Hydra config
+        tags=list(cfg.logger.wandb.tags) + [f"gpus{cfg.trainer.devices}_nodes{cfg.trainer.num_nodes}"],
+        group=cfg.logger.wandb.group,
+        job_type=cfg.logger.wandb.job_type,
+        settings=settings,
+        x_label=x_label,
+        x_primary=(global_rank == 0),  # Only rank 0 is primary
+        reinit=True  # Safe to reinit if needed
+    )
+
+    # Patch logger config to reuse this run
+    cfg.logger.wandb.id = wandb.run.id
+    cfg.logger.wandb.x_label = x_label
+    print(f"W&B shared init: {wandb.run.id} | label: {x_label} | primary: {global_rank == 0}")
+
 
 rootutils.setup_root(__file__, indicator=".project-root", pythonpath=True)
 # ------------------------------------------------------------------------------------ #
@@ -59,6 +106,9 @@ def train(cfg: DictConfig) -> Tuple[Dict[str, Any], Dict[str, Any]]:
 
     if cfg.get("precision"):
         set_float32_matmul_precision(cfg.precision)
+
+    if cfg.get("logger") and "wandb" in cfg.logger:
+        init_shared_wandb(cfg)
 
     log.info(f"Instantiating datamodule <{cfg.data._target_}>")
     datamodule: LightningDataModule = hydra.utils.instantiate(cfg.data)
